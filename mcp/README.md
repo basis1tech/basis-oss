@@ -146,7 +146,7 @@ Both file-returning tools carry over what Basis does not model (styles, charts, 
 - `audit_workbook`: a structural audit (errors, broken references, cycles, named ranges).
 - `commit_session`, `restore_session`: named checkpoints and rollback.
 - `export_workbook`: recalculates the session and returns it as an `.xlsx` with every formula's computed value saved in the file, plus a summary of formula errors (`#REF!`, `#DIV/0!`, `#NAME?` with sheet and cell). Pass `output_path` to write the file on your computer instead of getting base64 back (`overwrite: true` to replace an existing file).
-- `save_to_library`: saves the workbook to your Basis Library as a new file or a new version.
+- `save_to_library`: saves the workbook to your Basis Library as a new file or a new version. Pass `as_new_file: true` to save a session opened from a Library file as a separate new file (for example, to fill in a template without changing it); the session then belongs to the new file.
 - `list_library_files`: lists the workbooks in your Library, newest first, optionally filtered by name, so you can reopen one with `create_session`'s `library_file_id`.
 
 Tool errors come back as a tool result with `isError` set and a JSON body `{"code", "message", "status"}`, for example `missing_api_key`, `unauthorized`, `network_error`, `session_not_found` or one of the API's error codes.
