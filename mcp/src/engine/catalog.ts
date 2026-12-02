@@ -430,12 +430,18 @@ export const engineTools = {
       "commit_session message since the last save. commit_session checkpoints themselves stay in the session, so " +
       "save after each step you want kept as a version. Returns {library_file_id, version_id, name, message, " +
       "created, noop}; noop is true when nothing changed since the last version. Open the file again later with " +
-      "create_session's library_file_id; list_library_files finds it.",
+      "create_session's library_file_id; list_library_files finds it. Pass `as_new_file: true` to save a session " +
+      "opened from a Library file as a separate new file instead (e.g. instantiating a template); the original " +
+      "file is left unchanged and the session then belongs to the new file, so later saves version the copy.",
     localNote: "Uploads the workbook to your Basis Library.",
     hosted: true,
     inputSchema: {
       session_id: sessionId,
       name: z.string().optional().describe("File name for a new Library file (defaults to the session's document label); not used when saving a new version"),
+      as_new_file: z
+        .boolean()
+        .optional()
+        .describe("Save as a new Library file even if the session came from one (default false); the session then belongs to the new file"),
       message: z
         .string()
         .max(500)
